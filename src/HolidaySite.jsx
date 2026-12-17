@@ -154,7 +154,7 @@ export default function HolidaySite() {
             <article className="card" key={n}>
               <div className="thumb">🕺</div>
               <div>
-                <h5>sample text</h5>
+                <h5>sampuhuhule text</h5>
                 <p>{LOREM.slice(0, 130)}</p>
                 <a className="btn" href="#">take a tour</a>
               </div>
