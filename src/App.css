@@ -21,7 +21,7 @@ body {
 
 .app {
   width: 100%;
-  min-height: 100vh; /* use 100dvh if you want it to handle mobile browser bars */
+  min-height: 100vh;
   margin: 0;
 }
 

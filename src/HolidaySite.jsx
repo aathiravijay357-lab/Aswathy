@@ -1,5 +1,3 @@
-import React from "react";
-
 const css = `
 .hs{font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:#0c2a5e;min-height:100vh}
 .hs a{color:inherit;text-decoration:none}
@@ -24,26 +22,28 @@ const css = `
 .arrow.l{left:36%}.arrow.r{right:8%}
 
 /* BODY */
-.body{display:grid;grid-template-columns:200px 1fr 300px;gap:24px;padding:28px 24px;
+.body{display:grid;grid-template-columns:1fr;gap:24px;padding:28px 24px;
   background:linear-gradient(180deg,#1c3f86,#0c2a5e)}
-.side li{font-size:17px;font-weight:300;padding:8px 0}
-.side li:hover{text-decoration:underline;cursor:pointer}
 .news{margin-top:28px;border-top:1px solid rgba(255,255,255,.3);padding-top:14px}
 .news h4{margin:0 0 6px;font-size:13px}
-.news p,.card p,.offer p{font-size:9px;line-height:1.55;opacity:.85;margin:0}
+.news p,.card p,.offer p,.mini p{font-size:9px;line-height:1.55;opacity:.85;margin:0}
 .offer{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
 .globe{width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#7fd0ff,#1f6fc6 45%,#0a2a6e 80%);
   box-shadow:0 18px 30px rgba(0,0,0,.5),inset -12px -12px 30px rgba(0,0,0,.45)}
 .offer h2{font-weight:300;font-size:26px;line-height:1.1;margin:0 0 12px}
 .offer p{margin-bottom:10px}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
-.mini div{display:flex;gap:10px}
+
+/* SINGLE SAMPLE TEXT (centered) */
+.mini{margin:26px auto 0;max-width:420px}
+.mini > div{display:flex;gap:10px;justify-content:center;align-items:flex-start}
 .mini .ico{font-size:26px}
 .mini h5{margin:0 0 4px;font-size:12px}
-.cards{display:flex;flex-direction:column;gap:18px}
-.card{display:flex;gap:12px;align-items:flex-start;border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
-.card:first-child{border-top:0;padding-top:0}
+
+/* CARDS (bottom, full width) */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  border-top:1px solid rgba(255,255,255,.3);padding-top:20px;margin-top:8px}
+.card{display:flex;gap:12px;align-items:flex-start}
 .thumb{flex:none;width:50px;height:50px;border:2px solid #f2dcc0;background:#e9a24a;
   display:grid;place-items:center;font-size:26px}
 .card h5{margin:0 0 4px;font-size:12px}
@@ -55,7 +55,7 @@ const css = `
 .foot li+li:before{content:"|";margin-right:14px;opacity:.7}
 
 @media(max-width:820px){
-  .body{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
   .hero-copy{margin:90px 20px 0}
   .arrow{display:none}
   .offer{grid-template-columns:1fr;justify-items:center;text-align:center}
@@ -66,7 +66,6 @@ const LOREM =
   "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
 const links = ["About Us", "Services", "Solutions", "Support", "Contacts"];
-const sideMenu = ["about us", "news", "services", "support", "contact"];
 
 function Palm() {
   return (
@@ -112,20 +111,6 @@ export default function HolidaySite() {
 
       {/* BODY */}
       <main className="body">
-        <aside>
-          <ul className="side">
-            {sideMenu.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          {[1, 2].map((n) => (
-            <div className="news" key={n}>
-              <h4>news</h4>
-              <p>{LOREM}</p>
-            </div>
-          ))}
-        </aside>
-
         <section>
           <div className="offer">
             <div className="globe" role="img" aria-label="Globe" />
@@ -135,32 +120,39 @@ export default function HolidaySite() {
               <p>{LOREM}</p>
             </div>
           </div>
+
+          {/* single sample text, centered */}
           <div className="mini">
-            {[["✉", "sample text"], ["🕒", "sample text"]].map(([ico, t], i) => (
-              <div key={i}>
-                <span className="ico">{ico}</span>
-                <div>
-                  <h5>{t}</h5>
-                  <p>{LOREM.slice(0, 120)}</p>
-                  <a className="btn" href="#" style={{ fontSize: 8, padding: "2px 10px", marginTop: 8 }}>take a tour</a>
-                </div>
+            <div>
+              <span className="ico">✉</span>
+              <div>
+                <h5>sample text</h5>
+                <p>{LOREM.slice(0, 120)}</p>
+                <a className="btn" href="#" style={{ fontSize: 8, padding: "2px 10px", marginTop: 8 }}>take a tour</a>
               </div>
-            ))}
+            </div>
+          </div>
+
+          {/* news, below the sample text */}
+          <div className="news">
+            <h4>news</h4>
+            <p>{LOREM}</p>
           </div>
         </section>
 
-        <aside className="cards">
+        {/* sample text cards at the bottom */}
+        <section className="cards">
           {[1, 2, 3].map((n) => (
             <article className="card" key={n}>
               <div className="thumb">🕺</div>
               <div>
-                <h5>sampuhuhule text</h5>
+                <h5>sample text</h5>
                 <p>{LOREM.slice(0, 130)}</p>
                 <a className="btn" href="#">take a tour</a>
               </div>
             </article>
           ))}
-        </aside>
+        </section>
       </main>
 
       {/* FOOTER */}
